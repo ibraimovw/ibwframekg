@@ -1,17 +1,13 @@
-// Единая серверная функция Vercel для безопасных запросов к TMDB API
+// Серверная функция Vercel для безопасного проксирования запросов к TMDB API
 const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 
-function getTmdbKey() {
-  return (process.env.TMDB_API_KEY || process.env.TMDB_READ_TOKEN || '').trim();
-}
-
 function parsePage(raw) {
-  const page = Number.parseInt(String(raw ?? '1'), 10);
-  return Number.isFinite(page) && page >= 1 && page <= 500 ? String(page) : '1';
+  const page = Number.parseInt(String(raw || '1'), 10);
+  return page >= 1 && page <= 500 ? String(page) : '1';
 }
 
 module.exports = async function handler(req, res) {
-  const apiKey = getTmdbKey();
+  const apiKey = (process.env.TMDB_API_KEY || process.env.TMDB_READ_TOKEN || '').trim();
   if (!apiKey) {
     res.status(503).json({
       error: 'TMDB_API_KEY_MISSING',
@@ -27,12 +23,12 @@ module.exports = async function handler(req, res) {
     include_adult: 'false',
   };
 
-  // Выбираем нужный метод TMDB в зависимости от параметра type
+  // Определяем нужный эндпоинт TMDB
   if (type === 'now_playing') {
     endpoint = '/movie/now_playing';
     params.page = parsePage(req.query?.page);
   } else if (type === 'search') {
-    const query = typeof req.query?.query === 'string' ? req.query.query.trim() : '';
+    const query = String(req.query?.query || '').trim();
     if (!query) {
       res.status(400).json({ error: 'EMPTY_QUERY', message: 'Введите название фильма для поиска.' });
       return;
@@ -41,18 +37,20 @@ module.exports = async function handler(req, res) {
     params.query = query.slice(0, 120);
     params.page = parsePage(req.query?.page);
   } else if (type === 'details') {
-    const rawId = String(req.query?.id || '');
-    if (!/^\d{1,10}$/.test(rawId)) {
+    const id = String(req.query?.id || '');
+    if (!/^\d{1,10}$/.test(id)) {
       res.status(400).json({ error: 'INVALID_MOVIE_ID', message: 'Некорректный ID фильма.' });
       return;
     }
-    endpoint = `/movie/${rawId}`;
+    endpoint = `/movie/${id}`;
   } else {
     params.page = parsePage(req.query?.page);
   }
 
   const url = new URL(`${TMDB_BASE_URL}${endpoint}`);
-  Object.entries(params).forEach(([key, value]) => url.searchParams.set(key, value));
+  for (const [key, value] of Object.entries(params)) {
+    url.searchParams.set(key, value);
+  }
 
   const headers = { Accept: 'application/json' };
   if (apiKey.startsWith('eyJ')) {
@@ -61,31 +59,26 @@ module.exports = async function handler(req, res) {
     url.searchParams.set('api_key', apiKey);
   }
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 10000);
-
   try {
-    const response = await fetch(url.toString(), { headers, signal: controller.signal });
+    const response = await fetch(url.toString(), {
+      headers,
+      signal: AbortSignal.timeout(10000),
+    });
     const data = await response.json().catch(() => null);
 
     if (!response.ok) {
       res.status(response.status).json({
         error: 'TMDB_API_ERROR',
-        message: (data && data.status_message) || 'Ошибка при получении данных от TMDB.',
+        message: data?.status_message || 'Ошибка при получении данных от TMDB.',
       });
       return;
     }
 
     res.status(200).json(data);
-  } catch (error) {
-    const isTimeout = error && error.name === 'AbortError';
+  } catch {
     res.status(502).json({
-      error: isTimeout ? 'TMDB_TIMEOUT' : 'TMDB_NETWORK_ERROR',
-      message: isTimeout
-        ? 'Превышено время ожидания ответа от TMDB.'
-        : 'Не удалось подключиться к серверу TMDB.',
+      error: 'TMDB_NETWORK_ERROR',
+      message: 'Не удалось подключиться к серверу TMDB.',
     });
-  } finally {
-    clearTimeout(timeout);
   }
 };

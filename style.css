@@ -154,7 +154,6 @@ a {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  box-shadow: 0 0 18px rgba(255, 61, 31, 0.14);
 }
 
 .brand-logo-img {
@@ -248,17 +247,93 @@ a {
 /* Футер */
 .site-footer {
   border-top: 1px solid var(--border-subtle);
-  padding-block: 24px;
+  padding-block: 36px 28px;
   background: rgba(10, 10, 13, 0.9);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.footer-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.footer-title {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.footer-desc {
+  margin: 0;
+  max-width: 540px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.footer-bottom {
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-tmdb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.tmdb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: rgba(1, 180, 228, 0.1);
+  border: 1px solid rgba(1, 180, 228, 0.28);
+}
+
+.tmdb-badge-text {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #5eead4;
+}
+
+.tmdb-badge-bar {
+  width: 24px;
+  height: 8px;
+  border-radius: 999px;
+  background: #01b4e4;
+}
+
+.footer-tmdb-note {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
 }
 
 .footer-credit {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.14em;
-  color: var(--text-muted);
-  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
 }
 
 .mobile-nav {

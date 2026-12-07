@@ -21,11 +21,9 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Onest:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <!-- Единый файл стилей -->
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <!-- Экран загрузки приложения -->
     <div id="preloader" class="preloader" role="status" aria-label="Загрузка приложения">
       <div class="preloader-inner">
         <div class="brand-lockup brand-lockup--lg">
@@ -39,8 +37,6 @@
         </div>
       </div>
     </div>
-
-    <!-- Основной каркас страницы -->
     <div id="app" class="app-shell">
       <header id="site-header" class="site-header"></header>
       <div id="offline-banner" class="offline-banner" hidden role="alert">
@@ -48,18 +44,38 @@
       </div>
       <main id="main-content" class="main-content" tabindex="-1"></main>
       <footer id="site-footer" class="site-footer">
-        <div class="container">
-          <p class="footer-credit">CREATED BY IBRAIMOVW AMIR</p>
+        <div class="container footer-inner">
+          <div class="footer-top">
+            <a href="#home" class="brand-lockup">
+              <span class="brand-mark" aria-hidden="true">
+                <img src="/logo.png" alt="" class="brand-logo-img" />
+              </span>
+              <span class="brand-wordmark">IBW<span class="brand-accent">Frame</span></span>
+            </a>
+            <p class="footer-title">Каталог кино.</p>
+            <p class="footer-desc">
+              Все запросы защищены через серверный прокси, личные данные и списки хранятся
+              только в вашем браузере.
+            </p>
+          </div>
+          <div class="footer-bottom">
+            <div class="footer-tmdb">
+              <span class="tmdb-badge" aria-label="TMDB">
+                <span class="tmdb-badge-text">TMDB</span>
+                <span class="tmdb-badge-bar" aria-hidden="true"></span>
+              </span>
+              <span class="footer-tmdb-note">
+                Этот продукт использует TMDB API, но не одобрен и не сертифицирован TMDB.
+              </span>
+            </div>
+            <p class="footer-credit">CREATED BY IBRAIMOVW AMIR</p>
+          </div>
         </div>
       </footer>
     </div>
-
-    <!-- Навигация для смартфонов, модальное окно и уведомления -->
     <nav id="mobile-nav" class="mobile-nav" aria-label="Мобильная навигация"></nav>
     <div id="modal-root"></div>
     <div id="toast-root" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
-
-    <!-- Главный скрипт приложения -->
     <script type="module" src="/js/app.js"></script>
   </body>
 </html>
