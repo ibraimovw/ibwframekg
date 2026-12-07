@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>IBWFrame — Поиск и каталог фильмов</title>
+    <meta
+      name="description"
+      content="IBWFrame — веб-приложение для поиска фильмов, просмотра информации и сохранения избранного."
+    />
+    <meta property="og:title" content="IBWFrame — Поиск и каталог фильмов" />
+    <meta
+      property="og:description"
+      content="IBWFrame — веб-приложение для поиска фильмов, просмотра информации и сохранения избранного."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="/assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Onest:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Единый файл стилей -->
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <!-- Экран загрузки приложения -->
+    <div id="preloader" class="preloader" role="status" aria-label="Загрузка приложения">
+      <div class="preloader-inner">
+        <div class="brand-lockup brand-lockup--lg">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="/assets/logo.png" alt="" class="brand-logo-img" />
+          </span>
+          <span class="brand-wordmark">IBW<span class="brand-accent">Frame</span></span>
+        </div>
+        <div class="preloader-bar" aria-hidden="true">
+          <div class="preloader-progress"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Основной каркас страницы -->
+    <div id="app" class="app-shell">
+      <header id="site-header" class="site-header"></header>
+      <div id="offline-banner" class="offline-banner" hidden role="alert">
+        Нет подключения к интернету. Некоторые данные могут быть недоступны.
+      </div>
+      <main id="main-content" class="main-content" tabindex="-1"></main>
+      <footer id="site-footer" class="site-footer">
+        <div class="container">
+          <p class="footer-credit">CREATED BY IBRAIMOVW AMIR</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Навигация для смартфонов, модальное окно и уведомления -->
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Мобильная навигация"></nav>
+    <div id="modal-root"></div>
+    <div id="toast-root" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Главный скрипт приложения -->
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
