@@ -1,6 +1,5 @@
 # IBWFrame
 
-![Логотип IBWFrame](ibwframe/logo.png)
 
 **IBWFrame** — веб-приложение для поиска фильмов: каталог популярных фильмов и фильмов в прокате, поиск по названию, подробная карточка фильма и список избранного. Данные берутся из [TMDB API](https://www.themoviedb.org/documentation/api) через серверный прокси на Vercel.
 
@@ -8,7 +7,6 @@
 |---|---|
 | **Студент** | Ибраимов Амир |
 | **Группа** | SCA-25B |
-| **Университет** | [Ala-Too — вставьте логотип] |
 | **Сайт** | https://ibwframekg.vercel.app |
 | **GitHub** | https://github.com/ibraimovw/ibwframekg |
 | **Дизайн (Figma)** | https://www.figma.com/design/F5d5C5cQdojwmV7T2Wq0tv/html.to.design-%E2%80%94-by-%E2%80%B9div%E2%80%BARIOTS-%E2%80%94-Import-websites-to-Figma-designs--web-html-css---Community-?node-id=0-1&t=veD7Iiu3v4iSEDoh-1 |
@@ -31,10 +29,6 @@
 - избранное без регистрации (хранится в браузере).
 
 ## 2. Дизайн
-
-- **Макеты Figma:** см. ссылку в таблице выше.
-- **QR-код на макет:** [вставьте изображение QR-кода]
-- **Скриншоты:** [вставьте скриншоты главной страницы и карточки фильма]
 
 ### Цветовая палитра
 
@@ -155,8 +149,6 @@ async function requestMovies(params) {
   2. Создайте файл `.env` с `TMDB_API_KEY="ваш_ключ"`.
   3. Запустите проект через Vercel CLI: `vercel dev` (нужна и статика, и функция `/api/movies`).
 
-> В `.env.example` остались строки `GEMINI_API_KEY` и `APP_URL` от шаблона AI Studio. Для работы проекта они не нужны, нужен только `TMDB_API_KEY`.
-
 ### Ссылки на источники
 - TMDB API: <https://www.themoviedb.org/documentation/api>
 - Изображения TMDB: <https://developer.themoviedb.org/docs/image-basics>
@@ -168,5 +160,3 @@ async function requestMovies(params) {
 ## 5. Живая версия
 
 **Сайт:** https://ibwframekg.vercel.app
-
-[вставьте QR-код на сайт]
